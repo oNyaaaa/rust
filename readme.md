@@ -11,4 +11,4 @@ Required: https://steamcommunity.com/sharedfiles/filedetails/?id=3648406739
 ![Preview](https://github.com/oNyaaa1/rust/blob/main/assets/images/rust_highland0006.jpg)
 ![Preview](https://github.com/oNyaaa1/rust/blob/main/assets/images/rust_highland0007.jpg)
 ![Preview](https://github.com/oNyaaa1/rust/blob/main/assets/images/rust_highland0008.jpg)
-![Preview](https://github.com/oNyaaa1/rust/blob/main/assets/images/rust_highland0009.jpg)
+![Preview](https://github.com/oNyaaa1/rust/blob/main/assets/images/rust_highland009.jpg)
