@@ -12,11 +12,11 @@ ITEMS:RegisterItem("ToolCupboard", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
                     ITEM = "Wood",
-                    AMOUNT = 0,
+                    AMOUNT = 1000,
                 },
             },
         }
@@ -37,11 +37,11 @@ ITEMS:RegisterItem("WoodDeployDoor", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 300,
                 },
             },
         }
@@ -62,11 +62,11 @@ ITEMS:RegisterItem("MetalDeployDoor", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 150,
                 },
             },
         }
@@ -90,8 +90,12 @@ ITEMS:RegisterItem("ArmouredDeployDoor", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 20,
+                },
+                {
+                    ITEM = "Gears",
+                    AMOUNT = 5,
                 },
             },
         }
@@ -112,11 +116,11 @@ ITEMS:RegisterItem("KeyLock", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 15,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 50,
                 },
             },
         }
@@ -137,11 +141,11 @@ ITEMS:RegisterItem("KeyPad", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 100,
                 },
             },
         }
@@ -162,11 +166,11 @@ ITEMS:RegisterItem("DoubleDoorWood", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 350,
                 },
             },
         }
@@ -190,8 +194,8 @@ ITEMS:RegisterItem("DoubleDoorMetal", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 200,
                 },
             },
         }
@@ -212,11 +216,15 @@ ITEMS:RegisterItem("Arm_Double_Door", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 25,
+                },
+                {
+                    ITEM = "Gears",
+                    AMOUNT = 5,
                 },
             },
         }
@@ -237,11 +245,11 @@ ITEMS:RegisterItem("StoneBarricade", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Stone",
+                    AMOUNT = 100,
                 },
             },
         }
@@ -262,11 +270,11 @@ ITEMS:RegisterItem("WoodBarricade", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 250,
                 },
             },
         }
@@ -287,11 +295,11 @@ ITEMS:RegisterItem("RepairBench", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 125,
                 },
             },
         }
@@ -299,7 +307,7 @@ ITEMS:RegisterItem("RepairBench", {
 }, "Construction")
 
 ITEMS:RegisterItem("RepairTable", {
-    Name = "Repair Bench",
+    Name = "Repair Table",
     Info = "Useful for researching stuff",
     InfoTag = "RepairTable",
     Category = "Construction",
@@ -312,11 +320,15 @@ ITEMS:RegisterItem("RepairTable", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 200,
+                },
+                {
+                    ITEM = "Scrap",
+                    AMOUNT = 20,
                 },
             },
         }
@@ -337,11 +349,11 @@ ITEMS:RegisterItem("SleepingBag", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
                     ITEM = "Cloth",
-                    AMOUNT = 0,
+                    AMOUNT = 30,
                 },
             },
         }
@@ -366,7 +378,15 @@ ITEMS:RegisterItem("Bed", {
                 CanCraft = false,
                 {
                     ITEM = "Cloth",
-                    AMOUNT = 0,
+                    AMOUNT = 60,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 100,
+                },
+                {
+                    ITEM = "SewingKit",
+                    AMOUNT = 2,
                 },
             },
         }

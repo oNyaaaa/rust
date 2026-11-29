@@ -27,6 +27,8 @@ function SWEP:Initialize()
 end
 
 function SWEP:Deploy()
+    local pl = self:GetOwner()
+    if not self:FindAmmo(pl) then return end
     self:SendWeaponAnim(ACT_VM_DEPLOY)
     self:SendWeaponAnim(ACT_VM_RELOAD)
     self:EmitSound(self.ReloadSound)
@@ -113,6 +115,8 @@ function SWEP:PrimaryAttack()
 end
 
 function SWEP:Reload()
+    local pl = self:GetOwner()
+    if not self:FindAmmo(pl) then return end
     if self:GetNWInt("ShootBullets", 0) >= self.MaxBullets then return end
     self:SendWeaponAnim(ACT_VM_DEPLOY)
     self:SendWeaponAnim(ACT_VM_RELOAD)

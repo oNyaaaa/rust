@@ -13,11 +13,15 @@ ITEMS:RegisterItem("Furnace", {
                 Time = 1,
                 {
                     ITEM = "Stone",
-                    AMOUNT = 0,
+                    AMOUNT = 200,
+                },
+                {
+                    ITEM = "Wood",
+                    AMOUNT = 100,
                 },
                 {
                     ITEM = "LowGradeFueld",
-                    AMOUNT = 0,
+                    AMOUNT = 50,
                 },
             },
         }
@@ -30,7 +34,7 @@ ITEMS:RegisterItem("SmallOilRifinary", {
     InfoTag = "SmallOilRifinary",
     Category = "Items",
     model = "materials/items/deployable/small_oil_refinery.png",
-    Weapon = "rust_deploy_smalloil",
+    Weapon = nil,
     Count = 1,
     Craft = function()
         return {
@@ -38,12 +42,16 @@ ITEMS:RegisterItem("SmallOilRifinary", {
                 CanCraft = true,
                 Time = 30,
                 {
-                    ITEM = "Stone",
-                    AMOUNT = 250,
+                    ITEM = "Wood",
+                    AMOUNT = 200,
+                },
+                 {
+                    ITEM = "Metal",
+                    AMOUNT = 500,
                 },
                 {
                     ITEM = "LowGradeFueld",
-                    AMOUNT = 150,
+                    AMOUNT = 250,
                 },
             },
         }
@@ -64,12 +72,12 @@ ITEMS:RegisterItem("LargeBox", {
                 CanCraft = true,
                 Time = 30,
                 {
-                    ITEM = "Stone",
+                    ITEM = "Wood",
                     AMOUNT = 250,
                 },
                 {
-                    ITEM = "Low Grade Fuel",
-                    AMOUNT = 150,
+                    ITEM = "Metal",
+                    AMOUNT = 50,
                 },
             },
         }
@@ -88,14 +96,10 @@ ITEMS:RegisterItem("WoodSmallBox", {
         return {
             {
                 CanCraft = true,
-                Time = 30,
+                Time = 15,
                 {
-                    ITEM = "Stone",
-                    AMOUNT = 250,
-                },
-                {
-                    ITEM = "Low Grade Fuel",
-                    AMOUNT = 150,
+                    ITEM = "Wood",
+                    AMOUNT = 100,
                 },
             },
         }
@@ -229,5 +233,3 @@ ITEMS:RegisterItem("rust_deploy_rust_chair", {
         }
     end,
 }, "Items")
-
-

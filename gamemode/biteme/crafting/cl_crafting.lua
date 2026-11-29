@@ -173,6 +173,20 @@ local function RightPanelInfo(parent, ITEM)
     AmountLabel:SetTextColor(RUST_TEXT)
     AmountLabel:SetContentAlignment(4)
     local ArrowW, ArrowH = 32, 32
+    local DecBtn2 = vgui.Create("DButton", AmountPanel)
+    DecBtn2:Dock(LEFT)
+    DecBtn2:SetSize(ArrowW, ArrowH)
+    DecBtn2:DockMargin(10, 2, 0, 2)
+    DecBtn2:SetText("<<")
+    DecBtn2:SetFont("DermaLarge")
+    DecBtn2:SetTextColor(RUST_TEXT)
+    DecBtn2.Paint = function(s, w, h)
+        local col = RUST_ITEM_BG
+        if s:IsHovered() then col = RUST_ACCENT end
+        surface.SetDrawColor(col)
+        surface.DrawRect(0, 0, w, h)
+    end
+
     local DecBtn = vgui.Create("DButton", AmountPanel)
     DecBtn:Dock(LEFT)
     DecBtn:SetSize(ArrowW, ArrowH)
@@ -203,6 +217,20 @@ local function RightPanelInfo(parent, ITEM)
     IncBtn:SetFont("DermaLarge")
     IncBtn:SetTextColor(RUST_TEXT)
     IncBtn.Paint = function(s, w, h)
+        local col = RUST_ITEM_BG
+        if s:IsHovered() then col = RUST_ACCENT end
+        surface.SetDrawColor(col)
+        surface.DrawRect(0, 0, w, h)
+    end
+
+    local IncBtn2 = vgui.Create("DButton", AmountPanel)
+    IncBtn2:Dock(LEFT)
+    IncBtn2:SetSize(ArrowW, ArrowH)
+    IncBtn2:DockMargin(5, 2, 0, 2)
+    IncBtn2:SetText(">>")
+    IncBtn2:SetFont("DermaLarge")
+    IncBtn2:SetTextColor(RUST_TEXT)
+    IncBtn2.Paint = function(s, w, h)
         local col = RUST_ITEM_BG
         if s:IsHovered() then col = RUST_ACCENT end
         surface.SetDrawColor(col)
@@ -240,8 +268,29 @@ local function RightPanelInfo(parent, ITEM)
         UpdateCostLabel()
     end
 
+    DecBtn2.DoClick = function()
+        craftAmount = math.max(1, craftAmount - 10)
+        if IsValid(Counter) then Counter:SetText(tostring(craftAmount)) end
+        for _, row in ipairs(materialRows) do
+            if IsValid(row) then row:InvalidateLayout(true) end
+        end
+
+        UpdateCostLabel()
+    end
+
     IncBtn.DoClick = function()
         craftAmount = craftAmount + 1
+        if craftAmount > 9999 then craftAmount = 9999 end
+        if IsValid(Counter) then Counter:SetText(tostring(craftAmount)) end
+        for _, row in ipairs(materialRows) do
+            if IsValid(row) then row:InvalidateLayout(true) end
+        end
+
+        UpdateCostLabel()
+    end
+
+    IncBtn2.DoClick = function()
+        craftAmount = craftAmount + 10
         if craftAmount > 9999 then craftAmount = 9999 end
         if IsValid(Counter) then Counter:SetText(tostring(craftAmount)) end
         for _, row in ipairs(materialRows) do

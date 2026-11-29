@@ -574,9 +574,10 @@ ITEMS:RegisterItem("RustPumpy", {
     end,
 }, "Weapons")
 
-ITEMS:RegisterItem("rust_spas12", {
+ITEMS:RegisterItem("RustSpas", {
     Name = "Spas-12 Shotgun",
     Info = "Killing/Defending",
+    InfoTag = "RustSpas",
     Category = "Weapons",
     model = "materials/items/weapons/spas12.png",
     Weapon = "rust_spas12",

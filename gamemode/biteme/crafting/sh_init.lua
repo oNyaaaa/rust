@@ -23,7 +23,7 @@ if SERVER then
 			local left = math.Round(job.finish - CurTime())
 			RustNotify(ply, item.Name, item.Name, left, "effect", 8)
 			if left > 0 then return end
-			AddItemsToGmodeS(ply, item["InfoTag"], math.random(50, 60), item.Weapon, job.amount * (item.CrateAmount or 1))
+			AddItemsToGmodeS(ply, item["InfoTag"], math.random(50, 60), item.Weapon, (job.amount or 1) * (job.crateAmount or 1))
 			RustNotifyRemove(ply, item.Name)
 			table.remove(Queues[id], 1)
 			StartCraft(ply) -- starts the next job, or cleans up if the queue is empty
@@ -43,8 +43,10 @@ if SERVER then
 		local craftData = item:Craft()
 		local materials = {}
 		local toTime = 30
+		local crateAmount = 1
 		for k, v in pairs(craftData) do
 			toTime = v.Time or toTime
+			if v.CrateAmount then crateAmount = v.CrateAmount end
 			for items, itemData in pairs(v) do
 				if isnumber(items) and itemData.ITEM and itemData.AMOUNT then
 					table.insert(materials, {
@@ -81,7 +83,7 @@ if SERVER then
 			item = item,
 			time = toTime,
 			amount = craftAmount,
-			tablze = tbl,
+			crateAmount = crateAmount,
 		})
 
 		if #Queues[id] == 1 then StartCraft(ply) end

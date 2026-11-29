@@ -1,6 +1,21 @@
 AddCSLuaFile("cl_init.lua")
 AddCSLuaFile("shared.lua")
 include("shared.lua")
+
+local SMELT = {
+    ["Crude"] = "LowGradeFueld",
+}
+
+local INPUT_ITEMS = SMELT
+local FUEL_ITEMS = {
+    ["Wood"] = true
+}
+
+local TICK = 1 -- seconds per smelt step
+local FUEL_PER_TICK = 1
+local CHARCOAL = "Charcoal"
+local CHARCOAL_PER_FUEL = 2
+
 ENT.Models = "models/deployable/refinery.mdl"
 function ENT:Initialize()
     self:SetModel("models/deployable/refinery.mdl")
@@ -47,13 +62,6 @@ function ENT:ToggleFurnace(state)
     self:EmitSound(state and "ambient/fire/ignite.wav" or "ambient/fire/gascan_ignite1.wav")
 end
 
-local SMELT = {
-    ["Crude"] = "LowGradeFueld",
-}
-
-local INPUT_ITEMS = SMELT
-local TICK = 1 -- seconds per smelt step
-local FUEL_PER_TICK = 1
 local function FindOutputSlot(out, name)
     for o = 1, 3 do
         if out[o] and out[o].name == name then return o end
@@ -64,8 +72,6 @@ local function FindOutputSlot(out, name)
     end
 end
 
-local CHARCOAL = "Charcoal" -- your charcoal item id
-local CHARCOAL_PER_FUEL = 2 -- charcoal made per wood burned
 function ENT:Think()
     self:NextThink(CurTime() + TICK)
     if not self:GetOn() then return true end
@@ -107,12 +113,6 @@ function ENT:Think()
     return true
 end
 
-util.AddNetworkString("gRustFurnace")
-util.AddNetworkString("gRustFurnaceToggle")
-util.AddNetworkString("gRustFurnaceMove")
-local FUEL_ITEMS = {
-    ["Wood"] = true -- your fuel item names
-}
 
 local SLOT_COUNT = {
     fuel = 1,
@@ -134,7 +134,7 @@ local function Pack(slots)
 end
 
 function ENT:SendFurnaceUI(ply, opened)
-    net.Start("gRustFurnace")
+    net.Start("gRustOil")
     net.WriteEntity(self)
     net.WriteTable({
         on = self:GetOn(),
@@ -147,7 +147,7 @@ function ENT:SendFurnaceUI(ply, opened)
     net.Send(ply)
 end
 
-net.Receive("gRustFurnaceMove", function(_, ply)
+net.Receive("gRustOileMove", function(_, ply)
     local ent = net.ReadEntity()
     local mode = net.ReadString() -- "put" or "take"
     local kind = net.ReadString()
@@ -182,7 +182,7 @@ net.Receive("gRustFurnaceMove", function(_, ply)
     ent:SendFurnaceUI(ply)
 end)
 
-net.Receive("gRustFurnaceToggle", function(_, ply)
+net.Receive("gRustOilToggle", function(_, ply)
     local ent = net.ReadEntity()
     if not IsValid(ent) or not ent.Slots then return end
     if ply:GetPos():DistToSqr(ent:GetPos()) > 250 * 250 then return end

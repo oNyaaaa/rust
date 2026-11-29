@@ -207,7 +207,7 @@ ITEMS:RegisterItem("Charcoal", {
     Weapon = "",
     Count = 50,
     Stackable = true,
-    StackSize = 150,
+    StackSize = 1000,
     IzAdmin = true,
     Craft = function()
         return {
@@ -232,7 +232,32 @@ ITEMS:RegisterItem("Sulfur", {
     Weapon = "",
     Count = 50,
     Stackable = true,
-    StackSize = 150,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 0,
+                CanCraft = false,
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 0,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("Gears", {
+    Name = "Gears",
+    Info = "Gears",
+    InfoTag = "Gears",
+    Category = "ADMIN",
+    model = "materials/items/resources/gears.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
     IzAdmin = true,
     Craft = function()
         return {
@@ -277,3 +302,63 @@ ITEMS:RegisterItem("GunPowder", {
         }
     end,
 }, "RESOURCES")
+
+ITEMS:RegisterItem("Scrap", {
+    Name = "Scrap",
+    Info = "Scrap",
+    InfoTag = "Scrap",
+    Category = "ADMIN",
+    model = "materials/items/resources/scrap.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("SewingKit", {
+    Name = "SewingKit",
+    Info = "SewingKit",
+    InfoTag = "SewingKit",
+    Category = "ADMIN",
+    model = "materials/items/resources/sewing_kit.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")

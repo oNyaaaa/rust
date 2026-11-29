@@ -7,13 +7,14 @@ ITEMS:RegisterItem("LowGradeFueld", {
     Weapon = "",
     Count = 5,
     Stackable = true,
-    StackSize = 150,
+    StackSize = 500,
     IzAdmin = true,
     Craft = function()
         return {
             {
                 CanCraft = true,
-                Time = 30,
+                Time = 5,
+                CrateAmount = 4,
                 {
                     ITEM = "Cloth",
                     AMOUNT = 20,
@@ -36,7 +37,7 @@ ITEMS:RegisterItem("Crude", {
     Weapon = "",
     Count = 5,
     Stackable = true,
-    StackSize = 150,
+    StackSize = 500,
     IzAdmin = true,
     Craft = function()
         return {

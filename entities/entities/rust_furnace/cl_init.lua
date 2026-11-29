@@ -88,7 +88,7 @@ local function DrawArrow(cx, y1, y2)
 end
 
 function GRUST_FurnaceMove(ent, mode, kind, idx, name)
-    net.Start("gRustFurnaceMove")
+    net.Start("gRustOileMove")
     net.WriteEntity(ent)
     net.WriteString(mode)
     net.WriteString(kind)
@@ -161,7 +161,7 @@ local function OpenFurnace(ent, data)
     end
 
     btn.DoClick = function()
-        net.Start("gRustFurnaceToggle")
+        net.Start("gRustOilToggle")
         net.WriteEntity(ent)
         net.SendToServer()
     end

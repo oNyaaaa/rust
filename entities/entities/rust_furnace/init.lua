@@ -1,10 +1,25 @@
 AddCSLuaFile("cl_init.lua")
 AddCSLuaFile("shared.lua")
 include("shared.lua")
+local SMELT = {
+    ["MetalOre"] = "Metal",
+    ["SulfurOre"] = "Sulfur",
+    ["HQMetalOre"] = "HQMetal",
+}
+
+local INPUT_ITEMS = SMELT
+local FUEL_ITEMS = {
+    ["Wood"] = true
+}
+
+local TICK = 1 -- seconds per smelt step
+local FUEL_PER_TICK = 1
+local CHARCOAL = "Charcoal" -- your charcoal item id
+local CHARCOAL_PER_FUEL = 2 -- charcoal made per wood burned
 function ENT:Initialize()
     self:SetModel("models/deployable/furnace.mdl")
     self:PhysicsInit(SOLID_VPHYSICS)
-    self:SetMoveType(MOVETYPE_VPHYSICS)
+    self:SetMoveType(MOVETYPE_NONE)
     self:SetSolid(SOLID_VPHYSICS)
     self:SetUseType(SIMPLE_USE)
     local phys = self:GetPhysicsObject()
@@ -46,15 +61,6 @@ function ENT:ToggleFurnace(state)
     self:EmitSound(state and "ambient/fire/ignite.wav" or "ambient/fire/gascan_ignite1.wav")
 end
 
-local SMELT = {
-    ["MetalOre"] = "Metal",
-    ["SulfurOre"] = "Sulfur",
-    ["HQMetalOre"] = "HQMetal",
-}
-
-local INPUT_ITEMS = SMELT
-local TICK = 1 -- seconds per smelt step
-local FUEL_PER_TICK = 1
 local function FindOutputSlot(out, name)
     for o = 1, 3 do
         if out[o] and out[o].name == name then return o end
@@ -65,8 +71,6 @@ local function FindOutputSlot(out, name)
     end
 end
 
-local CHARCOAL = "Charcoal" -- your charcoal item id
-local CHARCOAL_PER_FUEL = 2 -- charcoal made per wood burned
 function ENT:Think()
     self:NextThink(CurTime() + TICK)
     if not self:GetOn() then return true end
@@ -107,13 +111,6 @@ function ENT:Think()
     if IsValid(v) and v:GetPos():DistToSqr(self:GetPos()) < 250 * 250 then self:SendFurnaceUI(v, false) end
     return true
 end
-
-util.AddNetworkString("gRustFurnace")
-util.AddNetworkString("gRustFurnaceToggle")
-util.AddNetworkString("gRustFurnaceMove")
-local FUEL_ITEMS = {
-    ["Wood"] = true -- your fuel item names
-}
 
 local SLOT_COUNT = {
     fuel = 1,
