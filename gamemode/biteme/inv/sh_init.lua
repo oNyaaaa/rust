@@ -1176,6 +1176,20 @@ RustOfficial.ITEMS = {
         Craftable = true,
         BluePrint = false,
     },
+    RustDoubleBarrel = {
+        name = "DoubleBarrel Shotgun",
+        color = Color(200, 60, 60),
+        image = "materials/items/weapons/dbarrel.png",
+        func = function(ply, clips)
+            ply:Give("rust_dbarrel")
+            ply:SelectWeapon("rust_dbarrel")
+        end,
+        weapon = "rust_dbarrel",
+        Max = 1,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
     RustWaterPipe = {
         name = "Waterpipe Shotgun",
         color = Color(200, 60, 60),

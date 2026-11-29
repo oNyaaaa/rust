@@ -526,9 +526,10 @@ ITEMS:RegisterItem("RustRPG", {
     end,
 }, "Weapons")
 
-ITEMS:RegisterItem("rust_dbarrel", {
+ITEMS:RegisterItem("RustDoubleBarrel", {
     Name = "Double Barrel Shotgun",
     Info = "Killing/Defending",
+    InfoTag = "RustDoubleBarrel",
     Category = "Weapons",
     model = "materials/items/weapons/dbarrel.png",
     Weapon = "rust_dbarrel",

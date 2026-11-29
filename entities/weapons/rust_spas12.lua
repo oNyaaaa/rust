@@ -11,3 +11,4 @@ SWEP.Primary.DefaultClip = 6
 SWEP.Primary.Ammo = "ar2"
 SWEP.Primary.Sound = "weapons/rust_distant/spas12-attack.mp3"
 SWEP.Primary.NextFire = 1
+SWEP.Primary.NextFired = 0.19

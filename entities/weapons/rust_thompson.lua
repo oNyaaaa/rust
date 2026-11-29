@@ -14,3 +14,4 @@ SWEP.Primary.NextFire = 0.2
 SWEP.SpecialIronSight = Vector(0, 0, 0)
 SWEP.TakeAmmo = "Ammo_Pistol"
 SWEP.Primary.Damage = 35
+SWEP.Primary.NextFired = 0.19

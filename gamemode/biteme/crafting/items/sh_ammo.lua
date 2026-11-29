@@ -188,7 +188,7 @@ ITEMS:RegisterItem("Ammo_Rocket", {
     Info = "For bandages etc",
     Category = "AMMO",
     InfoTag = "Ammo_Rocket",
-    model = "materials/entities/ammo.handmade.shell.png",
+    model = "materials/items/ammo/rocket.png",
     Weapon = "",
     Count = 50,
     Stackable = true,

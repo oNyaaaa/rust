@@ -15,3 +15,4 @@ SWEP.IronSightsAng = Vector(-2, 0.012, 0)
 SWEP.TakeAmmo = "Ammo_Rocket"
 SWEP.ShootBullets = 1
 SWEP.MaxBullets = 1
+SWEP.Primary.NextFired = 0.19

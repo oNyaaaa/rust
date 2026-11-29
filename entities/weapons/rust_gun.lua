@@ -23,6 +23,7 @@ function SWEP:Initialize()
     self.Reloaded = false
     self.Clapped = 0
     if SERVER then self:SetNWInt("ShootBullets", self.MaxBullets) end
+    self.ShootBullets = self.MaxBullets
 end
 
 function SWEP:Deploy()
@@ -74,18 +75,18 @@ function SWEP:PrimaryAttack()
     if not self:FindAmmo(pl) then return end
     if self:GetNWInt("ShootBullets", 0) <= 0 then return end
     if SERVER then
-        if self.ShootBullets <= 0 then return end
         self.ShootBullets = self.ShootBullets - 1
         self:SetNWInt("ShootBullets", self.ShootBullets)
     end
 
     -- only the server knows about inventory ammo
-    self:SetNextPrimaryFire(CurTime() + self.Primary.NextFire)
+    local nextfiere = self.Primary.NextFired or 1
+    self:SetNextPrimaryFire(CurTime() + nextfiere)
     self:EmitSound(self.Primary.Sound)
     pl:SetAnimation(PLAYER_ATTACK1)
     self:SendWeaponAnim(ACT_VM_PRIMARYATTACK)
     local bullet = {}
-    bullet.Num = 1
+    bullet.Num = self.Bullets or 1
     bullet.Src = pl:GetShootPos()
     bullet.Dir = pl:GetAimVector()
     bullet.Spread = Vector(0.01, 0.01, 0)
@@ -115,6 +116,7 @@ function SWEP:Reload()
         self:SetNWInt("ShootBullets", self.ShootBullets)
     end
 
+    self:SetNextPrimaryFire(CurTime() + self.Primary.NextFire)
     timer.Simple(self.DelayPrice or 4, function() self.Loaded = true end)
 end
 
