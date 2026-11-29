@@ -150,7 +150,7 @@ ITEMS:RegisterItem("WorkBench2", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
                     ITEM = "HQMetal",
@@ -183,7 +183,7 @@ ITEMS:RegisterItem("WorkBench3", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
                     ITEM = "HQMetal",
