@@ -12,12 +12,17 @@ ITEMS:RegisterItem("Ammo_556", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 5,
                 CanCraft = false,
+                CrateAmount = 3,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 10,
                 },
+                {
+                    ITEM = "GunPowder",
+                    AMOUNT = 5
+                }
             },
         }
     end,

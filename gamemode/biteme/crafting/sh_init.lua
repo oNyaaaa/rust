@@ -23,7 +23,7 @@ if SERVER then
 			local left = math.Round(job.finish - CurTime())
 			RustNotify(ply, item.Name, item.Name, left, "effect", 8)
 			if left > 0 then return end
-			AddItemsToGmod(ply, "Inventory", 1, item.InfoTag, math.random(50, 60), item.Weapon, 1)
+			AddItemsToGmodeS(ply, item["InfoTag"], math.random(50, 60), item.Weapon, job.amount * (item.CrateAmount or 1))
 			RustNotifyRemove(ply, item.Name)
 			table.remove(Queues[id], 1)
 			StartCraft(ply) -- starts the next job, or cleans up if the queue is empty
@@ -31,49 +31,56 @@ if SERVER then
 	end
 
 	hook.Add("PlayerDisconnected", "CraftQueueCleanup", function(ply) StopCrafting(ply:SteamID64(), nil) end)
-	local ConVarAdmin = CreateConVar("admin_freepass", 0, {FCVAR_ARCHIVE, FCVAR_REPLICATED}, "Free stuff for admins")
 	util.AddNetworkString("CraftingAbility")
 	net.Receive("CraftingAbility", function(len, ply)
 		local tbl = net.ReadTable()
-		local toCraft = ""
-		local toAmount = 0
-		local toTime = 30
+		local craftAmount = net.ReadUInt(16)
+		local category = net.ReadString()
+		if craftAmount < 1 then craftAmount = 1 end
 		local item = ITEMS:GetItem(tbl[1].Info)
-		for k, v in pairs(item:Craft()) do
-			local itemz = v[1]
-			toCraft = itemz.ITEM
-			toAmount = itemz.AMOUNT
-			toTime = v.Time
+		if not item or not item.Craft then return end
+		local craftData = item:Craft()
+		local materials = {}
+		local toTime = 30
+		for k, v in pairs(craftData) do
+			toTime = v.Time or toTime
+			for items, itemData in pairs(v) do
+				if isnumber(items) and itemData.ITEM and itemData.AMOUNT then
+					table.insert(materials, {
+						ITEM = itemData.ITEM,
+						AMOUNT = itemData.AMOUNT * craftAmount,
+					})
+				end
+			end
 		end
 
-		if ConVarAdmin:GetInt() == 1 and ply:IsAdmin() then
+		if category == "ADMIN" and ply:IsAdmin() then
 			AddItemsToGmodCount(ply, item["InfoTag"], math.random(50, 60), tbl[2].Weapon, item["StackSize"])
-			--AddItemsToGmod(ply, "Inventory", 1, item["InfoTag"], math.random(50, 60), item["Weapon"], item["StackSize"])
-			for k, v in pairs(item:Craft()) do
-				for items, itemData in pairs(v) do
-					if isnumber(items) then GInv_RemoveItem(ply, v[items].ITEM, v[items].AMOUNT) end
-				end
-				--
+			for _, m in ipairs(materials) do
+				GInv_RemoveItem(ply, m.ITEM, m.AMOUNT)
 			end
 			return
 		end
 
-		local bool, amount = CalcItem(ply, toCraft)
-		if amount < toAmount then return end
+		-- Verify the player has enough of every material for the requested amount
+		for _, m in ipairs(materials) do
+			local bool, amount = CalcItem(ply, m.ITEM)
+			if amount < m.AMOUNT then return end
+		end
+
 		local id = ply:SteamID64()
 		Queues[id] = Queues[id] or {}
 		if #Queues[id] >= MAX_QUEUE then return end
-		AddItemsToGmodCount(ply, item["InfoTag"], math.random(50, 60), item["Weapon"], item["StackSize"])
-		for k, v in pairs(item:Craft()) do
-			for items, itemData in pairs(v) do
-				if isnumber(items) then GInv_RemoveItem(ply, v[items].ITEM, v[items].AMOUNT) end
-			end
-			--
+		-- Remove the materials multiplied by the craft amount
+		for _, m in ipairs(materials) do
+			GInv_RemoveItem(ply, m.ITEM, m.AMOUNT)
 		end
 
 		table.insert(Queues[id], {
 			item = item,
-			time = toTime
+			time = toTime,
+			amount = craftAmount,
+			tablze = tbl,
 		})
 
 		if #Queues[id] == 1 then StartCraft(ply) end

@@ -17,11 +17,14 @@ local RUST_TEXT = Color(200, 200, 180, 255)
 local RUST_TEXT_DIM = Color(150, 150, 140, 255)
 local gInv = {}
 net.Receive("GInventory", function() gInv = net.ReadTable() end)
-local function CreateCraftRow(parent, materialName, needAmount, playerHave)
+local function CreateCraftRow(parent, materialName, needAmount, playerHave, getAmount)
     local row = vgui.Create("DPanel", parent)
     row:SetTall(40)
     row:Dock(TOP)
     row:DockMargin(0, 1, 0, 1)
+    row.needAmount = tonumber(needAmount) or 0
+    row.playerHave = tonumber(playerHave) or 0
+    row.getAmount = getAmount
     row.Paint = function(s, w, h)
         -- Background
         surface.SetDrawColor(RUST_DARKER)
@@ -31,16 +34,18 @@ local function CreateCraftRow(parent, materialName, needAmount, playerHave)
         local itemW = w - amountW - 160
         local totalW = 80
         local haveW = 80
-        -- Amount section
-        draw.SimpleText(tostring(needAmount or ""), "DermaDefault", amountW / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+        local mult = (s.getAmount and s.getAmount()) or 1
+        local total = s.needAmount * mult
+        -- Amount section (per craft)
+        draw.SimpleText(tostring(s.needAmount), "DermaDefault", amountW / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
         -- Item name section
         local names = RustOfficial.GetItem(materialName)
         draw.SimpleText(tostring(names and names.name or ""), "DermaDefault", amountW + 10, h / 2, RUST_TEXT, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
-        -- Total section
-        draw.SimpleText(tostring(needAmount or ""), "DermaDefault", amountW + itemW + totalW / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
-        -- Have section (with color indication)
-        local haveText = string.Comma(playerHave or 0)
-        local haveColor = (playerHave or 0) >= (needAmount or 0) and Color(100, 200, 100) or Color(200, 100, 100)
+        -- Total section (need * amount)
+        draw.SimpleText(tostring(total), "DermaDefault", amountW + itemW + totalW / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+        -- Have section (with color indication vs total needed)
+        local haveText = string.Comma(s.playerHave)
+        local haveColor = s.playerHave >= total and Color(100, 200, 100) or Color(200, 100, 100)
         draw.SimpleText(haveText, "DermaDefault", amountW + itemW + totalW + haveW / 2, h / 2, haveColor, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
     end
     return row
@@ -52,6 +57,9 @@ local function RightPanelInfo(parent, ITEM)
     if IsValid(dpanel) then dpanel:Remove() end
     if IsValid(dpanel2) then dpanel2:Remove() end
     currentSelectedItem = ITEM
+    local craftAmount = 1
+    local materialRows = {}
+    local materials = {}
     -- Get parent dimensions
     local parentW, parentH = parent:GetSize()
     -- Create info panel as overlay (not docked)
@@ -67,10 +75,15 @@ local function RightPanelInfo(parent, ITEM)
         surface.DrawRect(0, 0, 2, h)
     end
 
-    -- Close button
-    local CloseBtn = vgui.Create("DButton", dpanel2)
-    CloseBtn:SetPos(10, 10)
+    -- Top bar with close button
+    local TopBar = vgui.Create("DPanel", dpanel2)
+    TopBar:Dock(TOP)
+    TopBar:SetTall(40)
+    TopBar.Paint = function() end
+    local CloseBtn = vgui.Create("DButton", TopBar)
+    CloseBtn:Dock(RIGHT)
     CloseBtn:SetSize(30, 30)
+    CloseBtn:DockMargin(0, 5, 5, 5)
     CloseBtn:SetText("")
     CloseBtn.Paint = function(s, w, h)
         local col = RUST_ITEM_BG
@@ -86,8 +99,8 @@ local function RightPanelInfo(parent, ITEM)
     CloseBtn.DoClick = function() if IsValid(dpanel2) then dpanel2:Remove() end end
     -- Item icon and info section
     local InfoPanel = vgui.Create("DPanel", dpanel2)
-    InfoPanel:SetPos(0, 50)
-    InfoPanel:SetSize(450, 140)
+    InfoPanel:Dock(TOP)
+    InfoPanel:SetTall(140)
     InfoPanel.Paint = function(s, w, h)
         surface.SetDrawColor(RUST_ITEM_BG)
         surface.DrawRect(10, 0, w - 20, h)
@@ -127,8 +140,8 @@ local function RightPanelInfo(parent, ITEM)
     DLabel:SetAutoStretchVertical(true)
     -- Crafting requirements header
     local HeaderPanel = vgui.Create("DPanel", dpanel2)
-    HeaderPanel:SetPos(10, 195)
-    HeaderPanel:SetSize(430, 40)
+    HeaderPanel:Dock(TOP)
+    HeaderPanel:SetTall(40)
     HeaderPanel.Paint = function(s, w, h)
         surface.SetDrawColor(RUST_ITEM_BG)
         surface.DrawRect(0, 0, w, h)
@@ -142,10 +155,140 @@ local function RightPanelInfo(parent, ITEM)
         draw.SimpleText("HAVE", "DermaDefaultBold", amountW + itemW + totalW + haveW / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
     end
 
-    -- Crafting materials scroll panel
+    -- Bottom panel holding the amount selector, cost label and craft button (docked BEFORE MaterialScroll so VGUI reserves bottom space first)
+    local BottomPanel = vgui.Create("DPanel", dpanel2)
+    BottomPanel:Dock(BOTTOM)
+    BottomPanel:SetTall(150)
+    BottomPanel.Paint = function() end
+    -- Amount to craft selector (arrows both sides, counter in middle)
+    local AmountPanel = vgui.Create("DPanel", BottomPanel)
+    AmountPanel:Dock(TOP)
+    AmountPanel:SetTall(34)
+    AmountPanel.Paint = function(s, w, h) end
+    local AmountLabel = vgui.Create("DLabel", AmountPanel)
+    AmountLabel:Dock(LEFT)
+    AmountLabel:SetWide(110)
+    AmountLabel:SetText("AMOUNT TO CRAFT")
+    AmountLabel:SetFont("DermaDefault")
+    AmountLabel:SetTextColor(RUST_TEXT)
+    AmountLabel:SetContentAlignment(4)
+    local ArrowW, ArrowH = 32, 32
+    local DecBtn = vgui.Create("DButton", AmountPanel)
+    DecBtn:Dock(LEFT)
+    DecBtn:SetSize(ArrowW, ArrowH)
+    DecBtn:DockMargin(10, 2, 0, 2)
+    DecBtn:SetText("<")
+    DecBtn:SetFont("DermaLarge")
+    DecBtn:SetTextColor(RUST_TEXT)
+    DecBtn.Paint = function(s, w, h)
+        local col = RUST_ITEM_BG
+        if s:IsHovered() then col = RUST_ACCENT end
+        surface.SetDrawColor(col)
+        surface.DrawRect(0, 0, w, h)
+    end
+
+    local Counter = vgui.Create("DLabel", AmountPanel)
+    Counter:Dock(LEFT)
+    Counter:SetWide(50)
+    Counter:DockMargin(5, 2, 0, 2)
+    Counter:SetFont("DermaLarge")
+    Counter:SetText(tostring(craftAmount))
+    Counter:SetTextColor(RUST_ACCENT)
+    Counter:SetContentAlignment(5)
+    local IncBtn = vgui.Create("DButton", AmountPanel)
+    IncBtn:Dock(LEFT)
+    IncBtn:SetSize(ArrowW, ArrowH)
+    IncBtn:DockMargin(5, 2, 0, 2)
+    IncBtn:SetText(">")
+    IncBtn:SetFont("DermaLarge")
+    IncBtn:SetTextColor(RUST_TEXT)
+    IncBtn.Paint = function(s, w, h)
+        local col = RUST_ITEM_BG
+        if s:IsHovered() then col = RUST_ACCENT end
+        surface.SetDrawColor(col)
+        surface.DrawRect(0, 0, w, h)
+    end
+
+    -- Total cost label
+    local CostLabel = vgui.Create("DLabel", BottomPanel)
+    CostLabel:Dock(TOP)
+    CostLabel:SetTall(24)
+    CostLabel:SetFont("DermaDefaultBold")
+    CostLabel:SetTextColor(RUST_ACCENT)
+    CostLabel:SetText("TOTAL COST: -")
+    CostLabel:DockMargin(5, 2, 5, 2)
+    local function UpdateCostLabel()
+        local total = 0
+        local parts = {}
+        for i = 1, #materials do
+            local m = materials[i]
+            local need = (m[2] or 0) * craftAmount
+            total = total + need
+            table.insert(parts, (m[1] or "?") .. " x" .. string.Comma(need))
+        end
+
+        CostLabel:SetText("TOTAL COST: " .. table.concat(parts, ", ") .. "   =   " .. string.Comma(total))
+    end
+
+    DecBtn.DoClick = function()
+        craftAmount = math.max(1, craftAmount - 1)
+        if IsValid(Counter) then Counter:SetText(tostring(craftAmount)) end
+        for _, row in ipairs(materialRows) do
+            if IsValid(row) then row:InvalidateLayout(true) end
+        end
+
+        UpdateCostLabel()
+    end
+
+    IncBtn.DoClick = function()
+        craftAmount = craftAmount + 1
+        if craftAmount > 9999 then craftAmount = 9999 end
+        if IsValid(Counter) then Counter:SetText(tostring(craftAmount)) end
+        for _, row in ipairs(materialRows) do
+            if IsValid(row) then row:InvalidateLayout(true) end
+        end
+
+        UpdateCostLabel()
+    end
+
+    UpdateCostLabel()
+    -- Craft button (docked to bottom)
+    local Buttonzz = vgui.Create("DButton", BottomPanel)
+    Buttonzz:Dock(BOTTOM)
+    Buttonzz:SetTall(50)
+    Buttonzz:DockMargin(5, 2, 5, 5)
+    Buttonzz:SetText("")
+    Buttonzz.Paint = function(s, w, h)
+        local col = RUST_ITEM_BG
+        if s:IsHovered() then col = RUST_ACCENT end
+        surface.SetDrawColor(col)
+        surface.DrawRect(0, 0, w, h)
+        draw.SimpleText("CRAFT", "DermaLarge", w / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+    end
+
+    Buttonzz.DoClick = function()
+        net.Start("CraftingAbility")
+        net.WriteTable({
+            {
+                Info = ITEM.InfoTag
+            },
+            {
+                Weapon = ITEM.Weapon
+            },
+            {
+                Category = ITEM.Category
+            },
+        })
+
+        net.WriteUInt(craftAmount, 16)
+        net.WriteString(ITEM.Category)
+        net.SendToServer()
+    end
+
+    -- Crafting materials scroll panel (docked AFTER BottomPanel so VGUI reserves bottom space first)
     local MaterialScroll = vgui.Create("DScrollPanel", dpanel2)
-    MaterialScroll:SetPos(10, 240)
-    MaterialScroll:SetSize(430, parentH - 370)
+    MaterialScroll:Dock(FILL)
+    MaterialScroll:DockMargin(5, 2, 5, 2)
     local sbar = MaterialScroll:GetVBar()
     sbar:SetHideButtons(true)
     sbar.Paint = function(s, w, h)
@@ -160,7 +303,7 @@ local function RightPanelInfo(parent, ITEM)
 
     if ITEM.Craft and type(ITEM.Craft) == "function" then
         local craftData = ITEM.Craft()
-        local materials = {}
+        materials = {}
         if craftData then
             for k, v in ipairs(craftData) do
                 if istable(v) then
@@ -185,9 +328,8 @@ local function RightPanelInfo(parent, ITEM)
         if #materials > 0 then
             for i = 1, math.max(4, #materials) do
                 if materials[i] then
-                    CreateCraftRow(MaterialScroll, materials[i][1], materials[i][2], materials[i][3])
-                else
-                    CreateCraftRow(MaterialScroll, "", "", "")
+                    local row = CreateCraftRow(MaterialScroll, materials[i][1], materials[i][2], materials[i][3], function() return craftAmount end)
+                    table.insert(materialRows, row)
                 end
             end
         else
@@ -205,37 +347,6 @@ local function RightPanelInfo(parent, ITEM)
         NoCraft:SetFont("DermaDefault")
         NoCraft:SetTextColor(RUST_TEXT_DIM)
         NoCraft:SetContentAlignment(5)
-    end
-
-    -- Craft button
-    local Buttonzz = vgui.Create("DButton", dpanel2)
-    Buttonzz:SetPos(10, parentH - 170)
-    Buttonzz:SetSize(430, 50)
-    Buttonzz:SetText("")
-    Buttonzz.Paint = function(s, w, h)
-        local col = RUST_ITEM_BG
-        if s:IsHovered() then col = RUST_ACCENT end
-        surface.SetDrawColor(col)
-        surface.DrawRect(0, 0, w, h)
-        draw.SimpleText("CRAFT", "DermaLarge", w / 2, h / 2, RUST_TEXT, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
-    end
-
-    Buttonzz.DoClick = function()
-        net.Start("CraftingAbility")
-        net.WriteTable({
-            {
-                Info = ITEM.InfoTag
-            },
-            {
-                Weapon = ITEM.Weapon
-            },
-            {
-                Category = ITEM.Category
-            },
-        })
-
-        net.WriteString(ITEM.Category)
-        net.SendToServer()
     end
     return dpanel2
 end

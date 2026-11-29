@@ -197,3 +197,28 @@ ITEMS:RegisterItem("MetalPipe", {
         }
     end,
 }, "ADMIN")
+
+ITEMS:RegisterItem("GunPowder", {
+    Name = "GunPowder",
+    Info = "GunPowder",
+    InfoTag = "GunPowder",
+    Category = "ADMIN",
+    model = "materials/items/resources/gunpowder.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 150,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 0,
+                CanCraft = false,
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 0,
+                },
+            },
+        }
+    end,
+}, "ADMIN")

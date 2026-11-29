@@ -96,8 +96,6 @@ hook.Add("PlayerUse", "DeathUse", function(ply, ent)
     return true
 end)
 
-
-
 hook.Add("PlayerDisconnected", "DeathLoot_Cleanup", function(ply) lastLoot[ply] = nil end)
 -- Death screen respawn delay.
 hook.Add("PlayerDeathThink", "DeathScreen_BlockAuto", function(ply) if CurTime() < (ply.DeathTime or 0) + 5 then return true end end)
