@@ -36,6 +36,7 @@ function SWEP:PrimaryAttack()
     self.HIT:Stop()
     self.SWING:Play()
     self:SendWeaponAnim(ACT_VM_SWINGMISS)
+    self:SendWeaponAnim(ACT_VM_HITRIGHT)
     self.delay = CurTime() + self.DelayOfSwing or 0.5
     self:SetNextPrimaryFire(CurTime() + 1.5)
     self.Clicked = true

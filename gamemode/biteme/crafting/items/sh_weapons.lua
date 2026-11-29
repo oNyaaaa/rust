@@ -11,11 +11,15 @@ ITEMS:RegisterItem("SalavedClever", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
                     ITEM = "Metal",
                     AMOUNT = 50,
+                },
+                {
+                    ITEM = "RoadSign",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -35,11 +39,15 @@ ITEMS:RegisterItem("SalavedSword", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 15,
+                },
+                {
+                    ITEM = "MetalBlade",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -59,11 +67,11 @@ ITEMS:RegisterItem("WoodenSpear", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 300,
                 },
             },
         }
@@ -83,11 +91,15 @@ ITEMS:RegisterItem("StoneSpear", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 10,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Stone",
+                    AMOUNT = 20,
+                },
+                {
+                    ITEM = "WoodenSpear",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -107,11 +119,23 @@ ITEMS:RegisterItem("AssaultRifle", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 50,
+                },
+                {
+                    ITEM = "Wood",
+                    AMOUNT = 200,
+                },
+                {
+                    ITEM = "RifleBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 4,
                 },
             },
         }
@@ -131,11 +155,19 @@ ITEMS:RegisterItem("M39Rifle", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "MetalSpring",
+                    AMOUNT = 2,
+                },
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 50,
+                },
+                {
+                    ITEM = "RifleBody",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -155,11 +187,23 @@ ITEMS:RegisterItem("RustM92", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 16,
+                },
+                {
+                    ITEM = "SemiAutoBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -179,11 +223,23 @@ ITEMS:RegisterItem("RustM249", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 40,
+                },
+                {
+                    ITEM = "Gears",
+                    AMOUNT = 6,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 6,
+                },
+                {
+                    ITEM = "RifleBody",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -206,8 +262,16 @@ ITEMS:RegisterItem("RustMP5", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 15,
+                },
+                {
+                    ITEM = "SmgBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 2,
                 },
             },
         }

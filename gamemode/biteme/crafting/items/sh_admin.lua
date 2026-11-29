@@ -362,3 +362,153 @@ ITEMS:RegisterItem("SewingKit", {
         }
     end,
 }, "ADMIN")
+
+ITEMS:RegisterItem("MetalBlade", {
+    Name = "MetalBlade",
+    Info = "MetalBlade",
+    InfoTag = "MetalBlade",
+    Category = "ADMIN",
+    model = "materials/items/resources/metal_blade.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("RifleBody", {
+    Name = "RifleBody",
+    Info = "RifleBody",
+    InfoTag = "RifleBody",
+    Category = "ADMIN",
+    model = "materials/items/resources/rifle_body.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("MetalSpring", {
+    Name = "MetalSpring",
+    Info = "MetalSpring",
+    InfoTag = "MetalSpring",
+    Category = "ADMIN",
+    model = "materials/items/resources/metal_spring.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("SemiAutoBody", {
+    Name = "SemiAutoBody",
+    Info = "SemiAutoBody",
+    InfoTag = "SemiAutoBody",
+    Category = "ADMIN",
+    model = "materials/items/resources/semi_auto_body.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("SmgBody", {
+    Name = "SmgBody",
+    Info = "SmgBody",
+    InfoTag = "SmgBody",
+    Category = "ADMIN",
+    model = "materials/items/resources/smg_body.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
