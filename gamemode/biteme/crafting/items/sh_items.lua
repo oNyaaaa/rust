@@ -45,7 +45,7 @@ ITEMS:RegisterItem("SmallOilRifinary", {
                     ITEM = "Wood",
                     AMOUNT = 200,
                 },
-                 {
+                {
                     ITEM = "Metal",
                     AMOUNT = 500,
                 },
@@ -124,7 +124,7 @@ ITEMS:RegisterItem("WorkBench1", {
                     AMOUNT = 500,
                 },
                 {
-                    ITEM = "MetalFragments",
+                    ITEM = "Metal",
                     AMOUNT = 100,
                 },
                 {
@@ -153,8 +153,16 @@ ITEMS:RegisterItem("WorkBench2", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 2,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 500,
+                },
+                {
+                    ITEM = "Scrap",
+                    AMOUNT = 500,
                 },
             },
         }
@@ -178,8 +186,16 @@ ITEMS:RegisterItem("WorkBench3", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 100,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 1000,
+                },
+                {
+                    ITEM = "Scrap",
+                    AMOUNT = 1250,
                 },
             },
         }

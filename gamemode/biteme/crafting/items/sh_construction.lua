@@ -407,11 +407,11 @@ ITEMS:RegisterItem("WindowBars", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 50,
                 },
             },
         }
@@ -432,11 +432,11 @@ ITEMS:RegisterItem("WindowGlass", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 50,
                 },
             },
         }
