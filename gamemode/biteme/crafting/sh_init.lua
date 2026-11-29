@@ -36,6 +36,7 @@ if SERVER then
 		local tbl = net.ReadTable()
 		local craftAmount = net.ReadUInt(16)
 		local category = net.ReadString()
+		if category == "ADMIN" and not ply:IsAdmin() then return end
 		if craftAmount < 1 then craftAmount = 1 end
 		local item = ITEMS:GetItem(tbl[1].Info)
 		if not item or not item.Craft then return end

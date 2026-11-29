@@ -198,12 +198,12 @@ ITEMS:RegisterItem("MetalPipe", {
     end,
 }, "ADMIN")
 
-ITEMS:RegisterItem("GunPowder", {
-    Name = "GunPowder",
-    Info = "GunPowder",
-    InfoTag = "GunPowder",
+ITEMS:RegisterItem("Charcoal", {
+    Name = "Charcoal",
+    Info = "Charcoal",
+    InfoTag = "Charcoal",
     Category = "ADMIN",
-    model = "materials/items/resources/gunpowder.png",
+    model = "materials/items/resources/charcoal.png",
     Weapon = "",
     Count = 50,
     Stackable = true,
@@ -222,3 +222,58 @@ ITEMS:RegisterItem("GunPowder", {
         }
     end,
 }, "ADMIN")
+
+ITEMS:RegisterItem("Sulfur", {
+    Name = "Sulfur",
+    Info = "Sulfur",
+    InfoTag = "Sulfur",
+    Category = "ADMIN",
+    model = "materials/items/resources/sulfur.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 150,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 0,
+                CanCraft = false,
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 0,
+                },
+            },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("GunPowder", {
+    Name = "GunPowder",
+    Info = "GunPowder",
+    InfoTag = "GunPowder",
+    Category = "RESOURCES",
+    model = "materials/items/resources/gunpowder.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
+                },
+            },
+        }
+    end,
+}, "RESOURCES")
