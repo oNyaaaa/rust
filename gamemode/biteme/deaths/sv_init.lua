@@ -96,52 +96,7 @@ hook.Add("PlayerUse", "DeathUse", function(ply, ent)
     return true
 end)
 
--- Take an item from a corpse.
-net.Receive("grust_LootTake", function(_, ply)
-    if (lastLoot[ply] or 0) > CurTime() then return end
-    lastLoot[ply] = CurTime() + LOOT_COOLDOWN
-    local rag = net.ReadEntity()
-    local containerID = net.ReadUInt(3)
-    local slot = net.ReadUInt(8)
-    if not CanLoot(ply, rag) then return end
-    if not isnumber(slot) or slot < 1 or slot > 24 and containerID == CONT_LOOT then return end
-    if slot < 1 or slot > 6 and containerID == CONT_LOOT_HOT then return end
-    local containerName
-    if containerID == CONT_LOOT then
-        containerName = "Inventory"
-    elseif containerID == CONT_LOOT_HOT then
-        containerName = "HotBar"
-    else
-        return
-    end
 
-    local corpseSlot = rag.LootInv[slot]
-    local item = corpseSlot and corpseSlot[containerName]
-    if not item or not item.id then
-        SendLoot(ply, rag, "grust_LootUpdate")
-        return
-    end
-
-    local amount = item.Count or 1
-    -- AddItemsToGmodeS returns the amount that could not fit.
-    local added, left = AddItemsToGmodeS(ply, item.id, item.dur, item.weapon, amount)
-    local transferred = amount - left
-    if transferred <= 0 then
-        SendLoot(ply, rag, "grust_LootUpdate")
-        return
-    end
-
-    -- Remove only the amount successfully transferred.
-    if transferred >= amount then
-        corpseSlot[containerName] = nil
-    else
-        item.Count = amount - transferred
-    end
-
-    if table.IsEmpty(corpseSlot) then rag.LootInv[slot] = nil end
-    SendInv(ply)
-    SendLoot(ply, rag, "grust_LootUpdate")
-end)
 
 hook.Add("PlayerDisconnected", "DeathLoot_Cleanup", function(ply) lastLoot[ply] = nil end)
 -- Death screen respawn delay.

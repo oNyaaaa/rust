@@ -16,3 +16,6 @@ SWEP.TakeAmmo = "Ammo_Pistol"
 SWEP.Primary.NextFire = 0.19
 SWEP.Primary.Damage = 40
 SWEP.Primary.NextFired = 0.19
+SWEP.ReloadSound = "weapons/rust_mp3/mp5-clip-in.mp3"
+SWEP.DelayFunc = 0.5
+SWEP.InsetMag = "weapons/rust_mp3/mp5-clip-out.mp3"

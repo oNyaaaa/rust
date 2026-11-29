@@ -12,3 +12,6 @@ SWEP.Primary.Ammo = "ar2"
 SWEP.Primary.Sound = "weapons/rust_distant/spas12-attack.mp3"
 SWEP.Primary.NextFire = 1
 SWEP.Primary.NextFired = 0.19
+SWEP.ReloadSound = "weapons/rust_mp3/sawnoff-shotgun-reload-start.mp3"
+SWEP.DelayFunc = 0.5
+SWEP.InsetMag = "weapons/rust_mp3/sawnoff-shotgun-insert_shell-1.mp3"

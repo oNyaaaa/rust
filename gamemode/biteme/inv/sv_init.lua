@@ -257,7 +257,10 @@ function AddItemsToGmodCount(ply, name, dur, wep, amount, clipz)
     if existing and item then
         item.Count = math.Clamp((item.Count or 1) + amount, 0, def.Max)
     else
-        if not AddItemsToGmod(ply, cont, slot, name, dur, wep, amount) then return false end
+        if not AddItemsToGmod(ply, cont, slot, name, dur, wep, amount) then
+            SendInv(ply)
+            return false
+        end
     end
 
     if wep ~= nil and def and def.func and clipz ~= nil then def.func(ply, clipz or 0) end
@@ -463,26 +466,26 @@ hook.Add("PlayerUse", "gRust_CorpseLoot", function(ply, ent)
     return true
 end)
 
+local lastLoot = {}
+local LOOT_COOLDOWN = 0.1
 net.Receive("grust_LootTake", function(_, ply)
-    if (lootCooldown[ply] or 0) > CurTime() then return end
-    lootCooldown[ply] = CurTime() + 0.15
+    if (lastLoot[ply] or 0) > CurTime() then return end
+    lastLoot[ply] = CurTime() + LOOT_COOLDOWN
     local rag = net.ReadEntity()
     local containerID = net.ReadUInt(3)
     local slot = net.ReadUInt(8)
     if not CanLoot(ply, rag) then return end
+    if not isnumber(slot) or slot < 1 or slot > 24 and containerID == CONT_LOOT then return end
+    if slot < 1 or slot > 6 and containerID == CONT_LOOT_HOT then return end
     local containerName
-    local maxSlots
     if containerID == CONT_LOOT then
-        containerName = INV
-        maxSlots = SIZE[INV]
+        containerName = "Inventory"
     elseif containerID == CONT_LOOT_HOT then
-        containerName = HOT
-        maxSlots = SIZE[HOT]
+        containerName = "HotBar"
     else
         return
     end
 
-    if slot < 1 or slot > maxSlots then return end
     local corpseSlot = rag.LootInv[slot]
     local item = corpseSlot and corpseSlot[containerName]
     if not item or not item.id then
@@ -490,22 +493,24 @@ net.Receive("grust_LootTake", function(_, ply)
         return
     end
 
-    local amount = math.max(1, item.Count or 1)
-    local _, left = AddItemsToGmodeS(ply, item.id, item.dur, item.weapon, amount)
-    left = math.Clamp(tonumber(left) or amount, 0, amount)
+    local amount = item.Count or 1
+    -- AddItemsToGmodeS returns (bool, left): left is amount that could not fit.
+    local added, left = AddItemsToGmodeS(ply, item.id, item.dur, item.weapon, amount)
     local transferred = amount - left
     if transferred <= 0 then
         SendLoot(ply, rag, "grust_LootUpdate")
+        print("test")
         return
     end
 
-    if left <= 0 then
+    -- Remove only the amount successfully transferred.
+    if transferred >= amount then
         corpseSlot[containerName] = nil
     else
-        item.Count = left
+        item.Count = amount - transferred
     end
 
-    if not next(corpseSlot) then rag.LootInv[slot] = nil end
+    if table.IsEmpty(corpseSlot) then rag.LootInv[slot] = nil end
     SendInv(ply)
     SendLoot(ply, rag, "grust_LootUpdate")
 end)

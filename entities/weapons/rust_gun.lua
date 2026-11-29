@@ -29,6 +29,16 @@ end
 function SWEP:Deploy()
     self:SendWeaponAnim(ACT_VM_DEPLOY)
     self:SendWeaponAnim(ACT_VM_RELOAD)
+    self:EmitSound(self.ReloadSound)
+    timer.Simple(self.DelayFunc, function()
+        if not IsValid(self) then return end
+        self:StopSound(self.ReloadSound)
+        timer.Simple(1, function()
+            if not IsValid(self) then return end
+            self:EmitSound(self.InsetMag)
+        end)
+    end)
+
     self.Loaded = true
     return true
 end
@@ -106,9 +116,33 @@ function SWEP:Reload()
     if self:GetNWInt("ShootBullets", 0) >= self.MaxBullets then return end
     self:SendWeaponAnim(ACT_VM_DEPLOY)
     self:SendWeaponAnim(ACT_VM_RELOAD)
-    timer.Simple(1, function()
-        if not self.AnimDraw then return end
-        self:SendWeaponAnim(ACT_VM_DRAW)
+    self:EmitSound(self.ReloadSound)
+    self:EmitSound(self.ReloadSound)
+    local reloaded = false
+    local reload = self.HowManyReload or 0
+    for i = 1, reload do
+        timer.Simple(i, function()
+            self:SendWeaponAnim(ACT_VM_RELOAD)
+            if not self.HasDeploy then self:EmitSound(self.ReloadSound) end
+            if i >= reload then reloaded = true end
+            if reloaded then
+                timer.Simple(2, function()
+                    if not self.AnimDraw then return end
+                    if not self.HasDeploy then self:SendWeaponAnim(ACT_VM_DRAW) end
+                    timer.Simple(self.DelayPrice or 4, function() self.Loaded = true end)
+                end)
+            end
+        end)
+    end
+
+    timer.Simple(self.DelayFunc, function()
+        if not IsValid(self) then return end
+        self:StopSound(self.ReloadSound)
+        timer.Simple(1, function()
+            if not IsValid(self) then return end
+            self:EmitSound(self.InsetMag)
+            timer.Simple(2, function() if not reloaded and not self.HasDeploy then self:SendWeaponAnim(ACT_VM_DRAW) end end)
+        end)
     end)
 
     if SERVER then
@@ -117,7 +151,6 @@ function SWEP:Reload()
     end
 
     self:SetNextPrimaryFire(CurTime() + self.Primary.NextFire)
-    timer.Simple(self.DelayPrice or 4, function() self.Loaded = true end)
 end
 
 function SWEP:Think()

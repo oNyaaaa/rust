@@ -19,3 +19,6 @@ SWEP.TakeAmmo = "Ammo_ShotGun"
 SWEP.ShootBullets = 2
 SWEP.MaxBullets = 2
 SWEP.Bullets = 5
+SWEP.ReloadSound = "weapons/rust_mp3/double-shotgun-open-barrel.mp3"
+SWEP.DelayFunc = 0.5
+SWEP.InsetMag = "weapons/rust_mp3/double-shotgun-insert-shell-001.mp3"

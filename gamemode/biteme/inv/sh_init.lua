@@ -1190,6 +1190,20 @@ RustOfficial.ITEMS = {
         Craftable = true,
         BluePrint = false,
     },
+    RustPumpy = {
+        name = "Pump Shotgun",
+        color = Color(200, 60, 60),
+        image = "materials/items/weapons/pump_shotgun.png",
+        func = function(ply, clips)
+            ply:Give("rust_pumpshotgun")
+            ply:SelectWeapon("rust_pumpshotgun")
+        end,
+        weapon = "rust_pumpshotgun",
+        Max = 1,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
     RustWaterPipe = {
         name = "Waterpipe Shotgun",
         color = Color(200, 60, 60),

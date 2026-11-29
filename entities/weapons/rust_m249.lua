@@ -18,3 +18,6 @@ SWEP.Primary.Damage = 30
 SWEP.Primary.NextFired = 0.19
 SWEP.ShootBullets = 1
 SWEP.MaxBullets = 60
+SWEP.ReloadSound = "weapons/rust_mp3/m92-clip-in-001.mp3"
+SWEP.DelayFunc = 2
+SWEP.InsetMag = "weapons/rust_mp3/m92-clip-out-001.mp3"

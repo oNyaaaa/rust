@@ -19,3 +19,6 @@ SWEP.UsesThisArrow = true
 SWEP.DelayPrice = 3.5
 SWEP.ShootBullets = 1
 SWEP.MaxBullets = 1
+SWEP.ReloadSound = "weapons/rust_mp3/crossbow-reload.mp3"
+SWEP.DelayFunc = 2
+SWEP.InsetMag = ""

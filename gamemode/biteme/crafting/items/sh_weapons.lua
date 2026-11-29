@@ -550,9 +550,10 @@ ITEMS:RegisterItem("RustDoubleBarrel", {
     end,
 }, "Weapons")
 
-ITEMS:RegisterItem("rust_pumpshotgun", {
+ITEMS:RegisterItem("RustPumpy", {
     Name = "Pump Shotgun",
     Info = "Killing/Defending",
+    InfoTag = "RustPumpy",
     Category = "Weapons",
     model = "materials/items/weapons/pump_shotgun.png",
     Weapon = "rust_pumpshotgun",

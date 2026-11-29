@@ -19,3 +19,6 @@ SWEP.TakeAmmo = "Ammo_ShotGun"
 SWEP.ShootBullets = 1
 SWEP.MaxBullets = 1
 SWEP.Bullets = 5
+SWEP.ReloadSound = "weapons/rust_mp3/waterpipe-shotgun-reload-start.mp3"
+SWEP.DelayFunc = 2
+SWEP.InsetMag = "weapons/rust_mp3/waterpipe-shotgun-insert-shell.mp3"

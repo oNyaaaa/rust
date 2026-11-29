@@ -16,3 +16,6 @@ SWEP.IronSightsAng = Vector(-0.3, 0.012, 0)
 SWEP.TakeAmmo = "Ammo_Nails"
 SWEP.Primary.Damage = 40
 SWEP.Primary.NextFired = 0.19
+SWEP.ReloadSound = "weapons/rust_mp3/nailgun-clip-in.mp3"
+SWEP.DelayFunc = 1.8
+SWEP.InsetMag = "weapons/rust_mp3/nailgun-clip-out.mp3"

@@ -15,3 +15,6 @@ SWEP.SpecialIronSight = Vector(0, 0, 0)
 SWEP.TakeAmmo = "Ammo_Pistol"
 SWEP.Primary.Damage = 35
 SWEP.Primary.NextFired = 0.19
+SWEP.ReloadSound = "weapons/rust_mp3/thompson-remove-clip.mp3"
+SWEP.DelayFunc = 0.5
+SWEP.InsetMag = "weapons/rust_mp3/thompson-insert-clip.mp3"

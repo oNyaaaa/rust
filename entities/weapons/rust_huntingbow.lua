@@ -15,3 +15,7 @@ SWEP.UsesThisArrow = true
 SWEP.DelayPrice = 1.5
 SWEP.ShootBullets = 1
 SWEP.MaxBullets = 1
+SWEP.ReloadSound = "weapons/rust_mp3/bow-draw.mp3"
+SWEP.DelayFunc = 2
+SWEP.InsetMag = ""
+SWEP.HasDeploy = true
