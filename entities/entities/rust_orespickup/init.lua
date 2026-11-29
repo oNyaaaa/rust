@@ -37,7 +37,10 @@ function ENT:Initialize()
 end
 
 function ENT:Use(activator, caller)
-    if not IsValid(activator) or not activator:IsPlayer() then return end
+    local amount = math.random(self.OreType.amount[1], self.OreType.amount[2])
+    AddItemsToGmodeS(caller, self.OreType.name, 100, nil, amount)
+    self:Remove()
+    --[[if not IsValid(activator) or not activator:IsPlayer() then return end
     if self.CurrentUses >= self.MaxUses then return end
     if not self.OreType then return end
     local amount = math.random(self.OreType.amount[1], self.OreType.amount[2])
@@ -51,10 +54,10 @@ function ENT:Use(activator, caller)
 
         local soundName = soundMap[self.OreType.item]
         if soundName then activator:EmitSound("ui/items/pickup_" .. soundName .. "_1.wav") end
-        LoggerPlayer(activator, "picked up " .. amount .. " " .. self.OreType.name .. ".")
+        //LoggerPlayer(activator, "picked up " .. amount .. " " .. self.OreType.name .. ".")
         self.CurrentUses = self.CurrentUses + 1
         self:Remove()
-    end
+    end]]
 end
 
 function ENT:OnRemove()

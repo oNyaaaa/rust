@@ -1,7 +1,6 @@
 AddCSLuaFile("cl_init.lua")
 AddCSLuaFile("shared.lua")
 include("shared.lua")
-
 function ENT:Initialize()
     self:SetModel("models/environment/ores/ore_node_stage1.mdl")
     self:SetSkin(math.random(1, 3))
@@ -13,7 +12,6 @@ function ENT:Initialize()
     if IsValid(phys) then phys:Wake() end
     self.SetHealthz = 300
     self.SpawnTime = CurTime()
-    self:NewWeakspot()
 end
 
 function ENT:SpawnFunction(ply, tr)
@@ -49,20 +47,26 @@ local MultiPly = {
 
 function ENT:NewWeakspot()
     local mins, maxs = self:OBBMins(), self:OBBMaxs()
-    local h = maxs.z - mins.z
-    for _ = 1, 15 do
-        local z = mins.z + h * math.Rand(0.25, 0.85)
-        local center = self:LocalToWorld(Vector((mins.x + maxs.x) / 2, (mins.y + maxs.y) / 2, z))
-        local dir = Angle(0, math.random(0, 359), 0):Forward()
+    local center = self:LocalToWorld((mins + maxs) / 2)
+    local radius = (maxs - mins):Length() + 50
+    local old = self:GetNW2Vector("Weakspot")
+    for _ = 1, 30 do
+        -- random direction around the rock, slightly biased upward so the top is possible
+        local dir = Vector(math.Rand(-0.6, 0.6), math.Rand(-0.6, 0.6), math.Rand(0.4, 1))
+        dir:Normalize()
         local tr = util.TraceLine({
-            start = center + dir * 200,
+            start = center + dir * radius,
             endpos = center,
             filter = function(e) return e == self end
         })
 
         if tr.Hit and tr.Entity == self then
-            self:SetNW2Vector("Weakspot", tr.HitPos + tr.HitNormal * 2)
-            return
+            local pos = tr.HitPos + tr.HitNormal * 2
+            -- skip spots too close to the previous one so it actually moves
+            if old == vector_origin or pos:DistToSqr(old) > 30 * 30 then
+                self:SetNW2Vector("Weakspot", pos)
+                return
+            end
         end
     end
 
@@ -84,6 +88,11 @@ end
 local placeHolster = {30, 60, 90, 120}
 function ENT:OnTakeDamage(dmg)
     if not IsValid(self) then return end
+    if not self.ws then
+        self:NewWeakspot()
+        self.ws = true
+    end
+
     local attacker = dmg:GetAttacker()
     if not (IsValid(attacker) and attacker:IsPlayer()) then return end
     local wep = attacker:GetActiveWeapon()

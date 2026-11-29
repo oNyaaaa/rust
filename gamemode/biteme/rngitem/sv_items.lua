@@ -2,6 +2,9 @@ local WORLD_LOOT = {
     {
         class = "rust_ores",
     },
+    {
+        class = "rust_orespickup",
+    },
 }
 
 local MAX_WORLD_BAGS = 500
