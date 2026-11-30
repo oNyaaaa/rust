@@ -93,6 +93,17 @@ RustOfficial.ITEMS = {
         Craftable = true,
         BluePrint = false,
     },
+    Rope = {
+        name = "Rope",
+        color = Color(200, 60, 60),
+        image = "materials/items/resources/rope.png",
+        func = function(ply) end,
+        weapon = nil,
+        Max = 100,
+        wModel = "models/items/roadsigns.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
     SemiAutoBody = {
         name = "SemiAutoBody",
         color = Color(200, 60, 60),
@@ -919,8 +930,19 @@ RustOfficial.ITEMS = {
         Craftable = true,
         BluePrint = false,
     },
+    Ammo_Grenade = {
+        name = "Grenade Ammo",
+        color = Color(200, 60, 60),
+        image = "materials/items/ammo/40mm_he_grenade.png",
+        func = function(ply) end,
+        weapon = nil,
+        Max = 256,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
     Ammo_Rocket = {
-        name = "556 Ammo",
+        name = "Rocket Ammo",
         color = Color(200, 60, 60),
         image = "materials/items/ammo/rocket.png",
         func = function(ply) end,
@@ -1340,6 +1362,20 @@ RustOfficial.ITEMS = {
             ply:SelectWeapon("rust_spas12")
         end,
         weapon = "rust_spas12",
+        Max = 1,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
+    RustGrenadeLauncher = {
+        name = "Grenade Launcher",
+        color = Color(200, 60, 60),
+        image = "materials/items/weapons/grenade_launcher.png",
+        func = function(ply, clips)
+            ply:Give("rust_grenadelauncher")
+            ply:SelectWeapon("rust_grenadelauncher")
+        end,
+        weapon = "rust_grenadelauncher",
         Max = 1,
         wModel = "models/environment/misc/loot_bag.mdl",
         Craftable = true,

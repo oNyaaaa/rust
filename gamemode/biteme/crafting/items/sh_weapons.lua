@@ -294,8 +294,12 @@ ITEMS:RegisterItem("RustNailGun", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 75,
+                },
+                {
+                    ITEM = "Scrap",
+                    AMOUNT = 15,
                 },
             },
         }
@@ -318,8 +322,16 @@ ITEMS:RegisterItem("RustPython", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "MetalPipe",
+                    AMOUNT = 3,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 10,
                 },
             },
         }
@@ -342,8 +354,16 @@ ITEMS:RegisterItem("RustRevolver", {
                 Time = 0,
                 CanCraft = false,
                 {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 1,
+                },
+                {
                     ITEM = "Cloth",
-                    AMOUNT = 0,
+                    AMOUNT = 25,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 125,
                 },
             },
         }
@@ -366,8 +386,16 @@ ITEMS:RegisterItem("RustSap", {
                 Time = 0,
                 CanCraft = false,
                 {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 1,
+                },
+                {
                     ITEM = "Cloth",
-                    AMOUNT = 0,
+                    AMOUNT = 25,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 125,
                 },
             },
         }
@@ -390,8 +418,20 @@ ITEMS:RegisterItem("RustSar", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "SemiAutoBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 450,
+                },
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 4,
                 },
             },
         }
@@ -414,8 +454,16 @@ ITEMS:RegisterItem("RustSMG", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 8,
+                },
+                {
+                    ITEM = "SmgBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -438,8 +486,20 @@ ITEMS:RegisterItem("RustThompson", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 10,
+                },
+                {
+                    ITEM = "SmgBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "Wood",
+                    AMOUNT = 100,
                 },
             },
         }
@@ -462,8 +522,16 @@ ITEMS:RegisterItem("RustLR300", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 40,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 2,
+                },
+                {
+                    ITEM = "RifleBody",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -486,8 +554,16 @@ ITEMS:RegisterItem("RustCrossBow", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 200,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 75,
+                },
+                {
+                    ITEM = "Rope",
+                    AMOUNT = 2,
                 },
             },
         }
@@ -510,8 +586,12 @@ ITEMS:RegisterItem("RustHuntingBow", {
                 Time = 0,
                 CanCraft = false,
                 {
+                    ITEM = "Wood",
+                    AMOUNT = 200,
+                },
+                {
                     ITEM = "Cloth",
-                    AMOUNT = 0,
+                    AMOUNT = 50,
                 },
             },
         }
@@ -534,8 +614,20 @@ ITEMS:RegisterItem("RustBoltRifle", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 20,
+                },
+                {
+                    ITEM = "RifleBody",
+                    AMOUNT = 1,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 3,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -558,8 +650,12 @@ ITEMS:RegisterItem("RustWaterPipe", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Wood",
+                    AMOUNT = 150,
+                },
+                {
+                    ITEM = "Metal",
+                    AMOUNT = 75,
                 },
             },
         }
@@ -582,8 +678,12 @@ ITEMS:RegisterItem("RustRPG", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 40,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 4,
                 },
             },
         }
@@ -606,8 +706,12 @@ ITEMS:RegisterItem("RustDoubleBarrel", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 175,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 2,
                 },
             },
         }
@@ -630,8 +734,16 @@ ITEMS:RegisterItem("RustPumpy", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 15,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 2,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -654,8 +766,16 @@ ITEMS:RegisterItem("RustSpas", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 20,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 4,
+                },
+                {
+                    ITEM = "MetalSpring",
+                    AMOUNT = 4,
                 },
             },
         }
@@ -677,17 +797,22 @@ ITEMS:RegisterItem("rust_combatknife", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 25,
+                },
+                {
+                    ITEM = "HQMetal",
+                    AMOUNT = 1,
                 },
             },
         }
     end,
 }, "Weapons")
 
-ITEMS:RegisterItem("rust_grenadelauncher", {
-    Name = "Multiple Grenade Launcher",
+ITEMS:RegisterItem("RustGrenadeLauncher", {
+    Name = "Grenade Launcher",
     Info = "Killing/Defending",
+    InfoTag = "RustGrenadeLauncher",
     Category = "Weapons",
     model = "materials/items/weapons/grenade_launcher.png",
     Weapon = "rust_grenadelauncher",
@@ -700,8 +825,12 @@ ITEMS:RegisterItem("rust_grenadelauncher", {
                 Time = 0,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "HQMetal",
+                    AMOUNT = 25,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 4,
                 },
             },
         }

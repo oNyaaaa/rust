@@ -292,11 +292,7 @@ ITEMS:RegisterItem("GunPowder", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -322,11 +318,7 @@ ITEMS:RegisterItem("Scrap", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -352,11 +344,7 @@ ITEMS:RegisterItem("SewingKit", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -382,11 +370,7 @@ ITEMS:RegisterItem("MetalBlade", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -412,11 +396,7 @@ ITEMS:RegisterItem("RifleBody", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -442,11 +422,7 @@ ITEMS:RegisterItem("MetalSpring", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -472,11 +448,7 @@ ITEMS:RegisterItem("SemiAutoBody", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
-                    ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
         }
@@ -501,14 +473,36 @@ ITEMS:RegisterItem("SmgBody", {
                 CanCraft = false,
                 CrateAmount = 3,
                 {
-                    ITEM = "Charcoal",
-                    AMOUNT = 30,
-                },
-                {
                     ITEM = "Sulfur",
-                    AMOUNT = 20,
+                    AMOUNT = 0,
                 },
             },
+        }
+    end,
+}, "ADMIN")
+
+ITEMS:RegisterItem("Rope", {
+    Name = "Rope",
+    Info = "Rope",
+    InfoTag = "Rope",
+    Category = "ADMIN",
+    model = "materials/items/resources/rope.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 1000,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 2,
+                CanCraft = false,
+                CrateAmount = 3,
+                {
+                    ITEM = "Charcoal",
+                    AMOUNT = 0,
+                },
+            }
         }
     end,
 }, "ADMIN")

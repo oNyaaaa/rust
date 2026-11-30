@@ -1,6 +1,6 @@
 ITEMS:RegisterItem("Ammo_556", {
     Name = "556 Ammo",
-    Info = "For bandages etc",
+    Info = "For Sar etc",
     Category = "AMMO",
     InfoTag = "Ammo_556",
     model = "materials/items/ammo/rifle_ammo.png",
@@ -42,7 +42,7 @@ game.AddAmmoType({
 
 ITEMS:RegisterItem("Ammo_Pistol", {
     Name = "Pistol Ammo",
-    Info = "For bandages etc",
+    Info = "For Pistols etc",
     Category = "AMMO",
     InfoTag = "Ammo_Pistol",
     model = "materials/items/ammo/pistol_bullet.png",
@@ -79,7 +79,7 @@ game.AddAmmoType({
 
 ITEMS:RegisterItem("Ammo_Nails", {
     Name = "NailGun Ammo",
-    Info = "For bandages etc",
+    Info = "For Nailgun",
     Category = "AMMO",
     InfoTag = "Ammo_Nails",
     model = "materials/items/ammo/nailgun_nails.png",
@@ -116,7 +116,7 @@ game.AddAmmoType({
 
 ITEMS:RegisterItem("Ammo_Arrow", {
     Name = "Arrow Ammo",
-    Info = "For bandages etc",
+    Info = "For Bows etc",
     Category = "AMMO",
     InfoTag = "Ammo_Arrow",
     model = "materials/entities/arrow.wooden.png",
@@ -153,7 +153,7 @@ game.AddAmmoType({
 
 ITEMS:RegisterItem("Ammo_ShotGun", {
     Name = "ShotGun Ammo",
-    Info = "For bandages etc",
+    Info = "For Shotguns",
     Category = "AMMO",
     InfoTag = "Ammo_ShotGun",
     model = "materials/entities/ammo.handmade.shell.png",
@@ -190,7 +190,7 @@ game.AddAmmoType({
 
 ITEMS:RegisterItem("Ammo_Rocket", {
     Name = "RPG Ammo",
-    Info = "For bandages etc",
+    Info = "For RPG Rocket Launcher",
     Category = "AMMO",
     InfoTag = "Ammo_Rocket",
     model = "materials/items/ammo/rocket.png",
@@ -215,6 +215,51 @@ ITEMS:RegisterItem("Ammo_Rocket", {
 
 game.AddAmmoType({
     name = "Ammo_Rocket", -- Note that whenever picked up, the localization string will be '#BULLET_PLAYER_556MM_ammo'
+    dmgtype = DMG_BLAST,
+    tracer = TRACER_LINE,
+    plydmg = 0, -- This can either be a number or a ConVar name.
+    npcdmg = 0, -- Ditto.
+    force = 2000,
+    maxcarry = 120, -- Ditto.
+    minsplash = 10,
+    maxsplash = 5
+})
+
+ITEMS:RegisterItem("Ammo_Grenade", {
+    Name = "40mm HE Grenade",
+    Info = "For Grenade Launcher",
+    Category = "AMMO",
+    InfoTag = "Ammo_Grenade",
+    model = "materials/items/ammo/40mm_he_grenade.png",
+    Weapon = "",
+    Count = 50,
+    Stackable = true,
+    StackSize = 3,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                Time = 0,
+                CanCraft = false,
+                {
+                    ITEM = "GunPowder",
+                    AMOUNT = 20,
+                },
+                {
+                    ITEM = "MetalPipe",
+                    AMOUNT = 1,
+                },
+                //{
+                //    ITEM = "Explosives",
+               //     AMOUNT = 1,
+                //},
+            },//
+        }
+    end,
+}, "AMMO")
+
+game.AddAmmoType({
+    name = "Ammo_Grenade", -- Note that whenever picked up, the localization string will be '#BULLET_PLAYER_556MM_ammo'
     dmgtype = DMG_BLAST,
     tracer = TRACER_LINE,
     plydmg = 0, -- This can either be a number or a ConVar name.
