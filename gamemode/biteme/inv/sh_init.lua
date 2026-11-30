@@ -1381,6 +1381,20 @@ RustOfficial.ITEMS = {
         Craftable = true,
         BluePrint = false,
     },
+    Syringe = {
+        name = "Syringe",
+        color = Color(200, 60, 60),
+        image = "materials/items/medical/syringe.png",
+        func = function(ply, clips)
+            ply:Give("rust_syringe")
+            ply:SelectWeapon("rust_syringe")
+        end,
+        weapon = "rust_syringe",
+        Max = 1,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
 }
 
 function RustOfficial.GetItem(key)

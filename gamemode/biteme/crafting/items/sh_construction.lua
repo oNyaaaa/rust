@@ -457,11 +457,11 @@ ITEMS:RegisterItem("Embrasureh", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 10,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 100,
                 },
             },
         }
@@ -482,11 +482,11 @@ ITEMS:RegisterItem("vEmbrasureh", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 10,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 100,
                 },
             },
         }
@@ -507,11 +507,11 @@ ITEMS:RegisterItem("ShopFront", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 10,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "Metal",
+                    AMOUNT = 1,
                 },
             },
         }
@@ -532,11 +532,15 @@ ITEMS:RegisterItem("GarageDoor", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
                     ITEM = "Metal",
-                    AMOUNT = 0,
+                    AMOUNT = 300,
+                },
+                {
+                    ITEM = "Gears",
+                    AMOUNT = 2,
                 },
             },
         }

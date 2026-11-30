@@ -292,7 +292,11 @@ ITEMS:RegisterItem("GunPowder", {
                 CrateAmount = 3,
                 {
                     ITEM = "Charcoal",
-                    AMOUNT = 0,
+                    AMOUNT = 30,
+                },
+                {
+                    ITEM = "Sulfur",
+                    AMOUNT = 20,
                 },
             },
         }
