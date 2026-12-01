@@ -930,6 +930,17 @@ RustOfficial.ITEMS = {
         Craftable = true,
         BluePrint = false,
     },
+    Explosives = {
+        name = "Explosives",
+        color = Color(200, 60, 60),
+        image = "materials/items/resources/explosives.png",
+        func = function(ply) end,
+        weapon = nil,
+        Max = 256,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
     Ammo_Grenade = {
         name = "Grenade Ammo",
         color = Color(200, 60, 60),

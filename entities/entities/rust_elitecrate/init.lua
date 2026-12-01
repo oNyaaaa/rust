@@ -79,6 +79,7 @@ function ENT:Fill()
 end
 
 function ENT:SendContents(ply)
+    if not IsValid(ply) then return end
     local count = 0
     for _ in pairs(self.Inv) do
         count = count + 1

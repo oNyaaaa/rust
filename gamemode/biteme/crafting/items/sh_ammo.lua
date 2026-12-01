@@ -202,11 +202,19 @@ ITEMS:RegisterItem("Ammo_Rocket", {
     Craft = function()
         return {
             {
-                Time = 0,
+                Time = 30,
                 CanCraft = false,
                 {
-                    ITEM = "Cloth",
-                    AMOUNT = 0,
+                    ITEM = "MetalPipe",
+                    AMOUNT = 2,
+                },
+                {
+                    ITEM = "GunPowder",
+                    AMOUNT = 150,
+                },
+                {
+                    ITEM = "Explosives",
+                    AMOUNT = 10,
                 },
             },
         }
@@ -249,12 +257,13 @@ ITEMS:RegisterItem("Ammo_Grenade", {
                     ITEM = "MetalPipe",
                     AMOUNT = 1,
                 },
-                //{
-                //    ITEM = "Explosives",
-               //     AMOUNT = 1,
-                //},
-            },//
+            },
         }
+        --{
+        --    ITEM = "Explosives",
+        --     AMOUNT = 1,
+        --},
+        --
     end,
 }, "AMMO")
 

@@ -56,8 +56,8 @@ if SERVER then
 				end
 			end
 		end
-
-		if category == "ADMIN" and ply:IsAdmin() then
+		//category == "ADMIN" and 
+		if ply:IsAdmin() then
 			AddItemsToGmodCount(ply, item["InfoTag"], math.random(50, 60), tbl[2].Weapon, item["StackSize"])
 			for _, m in ipairs(materials) do
 				GInv_RemoveItem(ply, m.ITEM, m.AMOUNT)

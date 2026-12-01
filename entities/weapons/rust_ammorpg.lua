@@ -85,8 +85,10 @@ function SWEP:PrimaryAttack()
     pl:SetAnimation(PLAYER_ATTACK1)
     self:SendWeaponAnim(ACT_VM_PRIMARYATTACK)
     if SERVER then
+        local Selected = pl.RocketSelected
+        if Selected == "" then return end
         local aim = pl:EyeAngles()
-        local ent = ents.Create("item_rpgrocket")
+        local ent = ents.Create(Selected)
         ent:SetPos(pl:GetShootPos() + aim:Forward() * 15)
         ent:Spawn()
         ent:Activate()
@@ -127,4 +129,8 @@ function SWEP:Think()
 end
 
 function SWEP:SecondaryAttack()
+    if SERVER then return end
+    local ply = self:GetOwner()
+    if not IsValid(ply) then return end
+    ply:ConCommand("+radialrocket")
 end
