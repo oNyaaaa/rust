@@ -33,6 +33,9 @@ net.Receive("grust_SyncInv", function()
     if IsValid(GRUST_HB2) then GRUST_HB2:SetInventory(data) end
     if IsValid(GRUST_LOOT_OWNINV) then GRUST_LOOT_OWNINV:SetInventory(data) end
     if IsValid(GRUST_LOOT_OWNHOTBAR) then GRUST_LOOT_OWNHOTBAR:SetInventory(data) end
+    if IsValid(GRUST_ELITE_OWNINV) then GRUST_ELITE_OWNINV:SetInventory(data) end
+    if IsValid(GRUST_CRATE_OWNINV) then GRUST_CRATE_OWNINV:SetInventory(data) end
+    if IsValid(GRUST_ELITE_OWNHOTBAR) then GRUST_ELITE_OWNHOTBAR:SetInventory(data) end
     if IsValid(GRUST_TEST) and IsValid(GRUST_HOTBAR) then GRUST_HOTBAR:MoveToFront() end
 end)
 
@@ -81,10 +84,18 @@ function PANEL:MoveItem(item, target)
     if item.takeFn then return item.takeFn() end
     local fromSlot = item:GetParent()
     if not IsValid(fromSlot) then return end
-
     -- Box -> player inventory
     if IsValid(fromSlot.BoxEnt) then
         local boxClass = fromSlot.BoxEnt:GetClass()
+        if boxClass == "rust_elitecrate" or boxClass == "rust_crate" then
+            net.Start(boxClass == "rust_crate" and "grust_CrateTake" or "grust_EliteTake")
+            net.WriteEntity(fromSlot.BoxEnt)
+            net.WriteUInt(3, 3)
+            net.WriteUInt(fromSlot.SlotID, 8)
+            net.SendToServer()
+            return
+        end
+
         net.Start(boxClass == "rust_smallbox" and "grust_SmallTake" or "grust_LargeBoxTake")
         net.WriteEntity(fromSlot.BoxEnt)
         net.WriteUInt(fromSlot.SlotID, 6)
@@ -154,15 +165,30 @@ function PANEL:AddItem(slotID, itemID, dur, count)
     end
 
     if self.IsLoot then
-        item:SetMouseInputEnabled(true)
-        item.OnMousePressed = function(_, code)
-            if code ~= MOUSE_LEFT then return end
-            if not IsValid(GRUST_LOOT_RAG) then return end
-            net.Start("grust_LootTake")
-            net.WriteEntity(GRUST_LOOT_RAG)
+        local take = function()
+            local ent = self.TakeEnt or GRUST_LOOT_RAG
+            if not IsValid(ent) then return end
+            net.Start(self.TakeNet or "grust_LootTake")
+            net.WriteEntity(ent)
             net.WriteUInt(self.Container, 3)
             net.WriteUInt(slotID, 8)
             net.SendToServer()
+        end
+
+        item.takeFn = take
+        item:SetMouseInputEnabled(true)
+        item:Droppable("grust_item")
+        item.OnMousePressed = function(_, code)
+            if code == MOUSE_RIGHT then return take() end
+            if code ~= MOUSE_LEFT then return end
+            item:MouseCapture(true)
+            item:DragMousePress(code)
+        end
+
+        item.OnMouseReleased = function(_, code)
+            if code ~= MOUSE_LEFT then return end
+            item:MouseCapture(false)
+            item:DragMouseRelease(code)
         end
     else
         item:Droppable("grust_item")
@@ -286,7 +312,6 @@ function OpenInventory()
         local item = panels[1]
         local fromSlot = IsValid(item) and item:GetParent()
         if not IsValid(fromSlot) or not fromSlot.SlotID then return end
-
         -- Box item dropped on background -> take to player inventory
         if IsValid(fromSlot.BoxEnt) then
             local boxClass = fromSlot.BoxEnt:GetClass()

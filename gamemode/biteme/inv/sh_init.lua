@@ -1390,7 +1390,7 @@ RustOfficial.ITEMS = {
             ply:SelectWeapon("rust_syringe")
         end,
         weapon = "rust_syringe",
-        Max = 1,
+        Max = 3,
         wModel = "models/environment/misc/loot_bag.mdl",
         Craftable = true,
         BluePrint = false,

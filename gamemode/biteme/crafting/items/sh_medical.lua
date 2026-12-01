@@ -7,7 +7,7 @@ ITEMS:RegisterItem("Syringe", {
     Weapon = "",
     Count = 50,
     Stackable = true,
-    StackSize = 5,
+    StackSize = 3,
     IzAdmin = true,
     Craft = function()
         return {
