@@ -876,7 +876,7 @@ RustOfficial.ITEMS = {
         BluePrint = false,
     },
     LowGradeFueld = {
-        name = "LowGradeFuel",
+        name = "Low Grade Fuel",
         color = Color(200, 60, 60),
         image = "materials/items/resources/low_grade_fuel.png",
         func = function(ply) end,
@@ -958,7 +958,7 @@ RustOfficial.ITEMS = {
         image = "materials/items/ammo/rocket.png",
         func = function(ply) end,
         weapon = nil,
-        Max = 128,
+        Max = 3,
         wModel = "models/environment/misc/loot_bag.mdl",
         Craftable = true,
         BluePrint = false,
@@ -1401,6 +1401,20 @@ RustOfficial.ITEMS = {
             ply:SelectWeapon("rust_syringe")
         end,
         weapon = "rust_syringe",
+        Max = 3,
+        wModel = "models/environment/misc/loot_bag.mdl",
+        Craftable = true,
+        BluePrint = false,
+    },
+    Bandage = {
+        name = "Bandage",
+        color = Color(200, 60, 60),
+        image = "materials/items/medical/bandages.png",
+        func = function(ply, clips)
+            ply:Give("rust_bandage")
+            ply:SelectWeapon("rust_bandage")
+        end,
+        weapon = "rust_bandage",
         Max = 3,
         wModel = "models/environment/misc/loot_bag.mdl",
         Craftable = true,

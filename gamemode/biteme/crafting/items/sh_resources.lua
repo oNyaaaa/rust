@@ -52,3 +52,28 @@ ITEMS:RegisterItem("Crude", {
         }
     end,
 }, "ADMIN")
+
+ITEMS:RegisterItem("Explosives", {
+    Name = "Explosives",
+    Info = "For syringes",
+    InfoTag = "Explosives",
+    Category = "Resources",
+    model = "materials/items/resources/explosives.png",
+    Weapon = nil,
+    Count = 5,
+    Stackable = true,
+    StackSize = 500,
+    IzAdmin = true,
+    Craft = function()
+        return {
+            {
+                CanCraft = true,
+                Time = 30,
+                {
+                    ITEM = "nothing",
+                    AMOUNT = 0,
+                },
+            },
+        }
+    end,
+}, "Resources")

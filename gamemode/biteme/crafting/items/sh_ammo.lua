@@ -56,6 +56,7 @@ ITEMS:RegisterItem("Ammo_Pistol", {
             {
                 Time = 0,
                 CanCraft = false,
+                CrateAmount = 2,
                 {
                     ITEM = "Cloth",
                     AMOUNT = 0,
@@ -93,6 +94,7 @@ ITEMS:RegisterItem("Ammo_Nails", {
             {
                 Time = 0,
                 CanCraft = false,
+                CrateAmount = 4,
                 {
                     ITEM = "Cloth",
                     AMOUNT = 0,
@@ -129,6 +131,7 @@ ITEMS:RegisterItem("Ammo_Arrow", {
         return {
             {
                 Time = 0,
+                CrateAmount = 2,
                 CanCraft = false,
                 {
                     ITEM = "Cloth",
@@ -167,6 +170,7 @@ ITEMS:RegisterItem("Ammo_ShotGun", {
             {
                 Time = 0,
                 CanCraft = false,
+                CrateAmount = 2,
                 {
                     ITEM = "Cloth",
                     AMOUNT = 0,
@@ -197,12 +201,13 @@ ITEMS:RegisterItem("Ammo_Rocket", {
     Weapon = "",
     Count = 50,
     Stackable = true,
-    StackSize = 3,
+    StackSize = 1,
     IzAdmin = true,
     Craft = function()
         return {
             {
                 Time = 30,
+                CrateAmount = 1,
                 CanCraft = false,
                 {
                     ITEM = "MetalPipe",
@@ -249,6 +254,7 @@ ITEMS:RegisterItem("Ammo_Grenade", {
             {
                 Time = 0,
                 CanCraft = false,
+                CrateAmount = 1,
                 {
                     ITEM = "GunPowder",
                     AMOUNT = 20,

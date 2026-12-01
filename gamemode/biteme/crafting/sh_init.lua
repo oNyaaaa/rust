@@ -23,6 +23,7 @@ if SERVER then
 			local left = math.Round(job.finish - CurTime())
 			RustNotify(ply, item.Name, item.Name, left, "effect", 8)
 			if left > 0 then return end
+			print((job.amount or 1) * (job.crateAmount or 1))
 			AddItemsToGmodeS(ply, item["InfoTag"], math.random(50, 60), item.Weapon, (job.amount or 1) * (job.crateAmount or 1))
 			RustNotifyRemove(ply, item.Name)
 			table.remove(Queues[id], 1)
@@ -56,8 +57,9 @@ if SERVER then
 				end
 			end
 		end
-		//category == "ADMIN" and 
-		if ply:IsAdmin() then
+
+
+		if category == "ADMIN" and ply:IsAdmin() then
 			AddItemsToGmodCount(ply, item["InfoTag"], math.random(50, 60), tbl[2].Weapon, item["StackSize"])
 			for _, m in ipairs(materials) do
 				GInv_RemoveItem(ply, m.ITEM, m.AMOUNT)
